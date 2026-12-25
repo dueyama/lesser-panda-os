@@ -25,6 +25,7 @@ function languageControls(c) {
   c.querySelector(".pad").prepend(row);
 }
 function translateDesktop() {
+  holidayLabel();
   soundUI();
   document.documentElement.lang = lang;
   document.title = L("レッサーパンダOS", "Red Panda OS") + " SHA-256";

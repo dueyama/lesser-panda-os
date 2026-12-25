@@ -40,6 +40,7 @@ let state = {
   prank: true,
   auto: true,
   theme: "peach",
+  christmas: true,
   notes: [sampleNote()],
   current: 1,
 };
@@ -467,6 +468,7 @@ function refresh() {
   position();
   clampWindows();
 }
+$("#unwrap").onclick = openPresent;
 launchers();
 tick();
 setInterval(tick, 5000);

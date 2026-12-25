@@ -317,7 +317,7 @@ function portrait(id) {
     "sit",
   ];
   const coat = (id * 7 + s * 2) % 12;
-  g.drawImage(panda(coat, poses[n - 1], false, (n % 5) - 2), 2, 21);
+  g.drawImage(panda(coat, poses[n - 1], false, (n % 5) - 2, false), 2, 21);
   const x = 46;
   if (n === 13 || n === 1) {
     let color = n === 13 ? "#ffb32f" : "#64c5bc";

@@ -66,8 +66,8 @@ function flower(r, x, y, a = "#fff9df", b = "#ffab38") {
   r(b, x - 1, y - 1, 3, 3);
 }
 const sprites = new Map();
-function panda(id = 0, pose = "sit", blink = false, wag = 0) {
-  let key = [id % 12, pose, blink, wag].join();
+function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = state.christmas) {
+  let key = [id % 12, pose, blink, wag, festive].join();
   if (sprites.has(key)) return sprites.get(key);
   let c = canvas(108, pose === "boo" ? 128 : pose === "held" ? 114 : 90),
     { g, r, e, p, stroke } = pen(c);
@@ -425,7 +425,8 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0) {
       r("#b6e6ff", 37, 57, 15, 17);
       r(cream, 37, 57, 15, 4);
       r(cream, 39, 64, 2, 6);
-    } else g.drawImage(icon(snack === "leaf" ? "leaf" : "apple"), 33, 52);
+    } else
+      g.drawImage(icon(snack === "gift" ? "present" : snack === "leaf" ? "leaf" : "apple"), 33, 52);
     for (let a of [33, 57]) {
       e(ink, a, 68, 6, 6);
       e(foot, a, 67, 5, 5);
@@ -434,6 +435,7 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0) {
   g.resetTransform();
   stroke(ink, 2);
 
+  if (festive) c = santaHat(c, id, pose, wag);
   sprites.set(key, c);
   return c;
 }
@@ -453,6 +455,20 @@ function icon(name) {
     r(k, x, y + 1, u, h - 2);
   }
   switch (name) {
+    case "present":
+      box("#af2642", 3, 10, 18, 12);
+      r("#ee4051", 4, 11, 15, 9);
+      box(ink, 1, 7, 22, 6);
+      r("#fc565c", 2, 8, 20, 4);
+      r("#ffc740", 10, 8, 4, 14);
+      r("#fff4a2", 10, 8, 2, 13);
+      for (let x of [8, 16]) {
+        e("#ffc34f", x, 5, 4, 3);
+        e("#b22a41", x, 5, 2, 1);
+      }
+      r(t, 10, 4, 4, 4);
+      r(w, 3, 8, 4);
+      break;
     case "games":
       box("#9a74b4", 4, 5, 16, 12);
       box("#9975c2", 2, 9, 7, 11);

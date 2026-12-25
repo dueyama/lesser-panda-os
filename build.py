@@ -11,7 +11,7 @@ FONTS = ASSETS / "fonts"
 
 # The scripts share one scope. The last file starts the sound and language controls.
 SCRIPTS = (
-    "art", "field", "locale", "events", "os", "apps", "stroll", "words",
+    "art", "field", "christmas", "locale", "events", "os", "apps", "stroll", "words",
     "pickup", "guard", "sound", "games", "management",
 )
 

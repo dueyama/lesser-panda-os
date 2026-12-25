@@ -42,6 +42,10 @@ function suspects() {
 function patrolField() {
   const scene = canvas(400, 206),
     { r, e } = pen(scene);
+  if (state.christmas) {
+    winterScenePatrol(scene);
+    return scene;
+  }
   r("#ffcfb4", 0, 0, 400, 206);
   for (let i = 0; i < 19; i++) {
     let x = i * 24;
@@ -83,7 +87,7 @@ function drawPatrol(c, scene, count, phase, elapsed) {
     if (up) standing++;
     const im = panda(i, pose, !up && (t + i * 11) % 36 === 34, ((t + i) % 5) - 2);
     const height = Math.round((size * im.height) / 108);
-    g.fillStyle = "#80b45e";
+    g.fillStyle = state.christmas ? "#91b1d9" : "#80b45e";
     g.fillRect(
       x - Math.round(size * 0.38),
       y - 3,

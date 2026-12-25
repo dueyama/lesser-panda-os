@@ -7,6 +7,9 @@ function meadow() {
   let seed = 70921;
   const rnd = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296,
     pick = (a) => a[Math.floor(rnd() * a.length)];
+  clearInterval(winterTimer);
+  document.documentElement.classList.toggle("christmas", state.christmas);
+  if (state.christmas) return winterScene(c, W, H, rnd, pick);
   let sky = g.createLinearGradient(0, 0, 0, H * 0.69);
   ["#f6acc3", "#ffbbb5", "#ffd8b3", "#fff2bb"].forEach((v, i) => sky.addColorStop(i / 3, v));
   r(sky, 0, 0, W, H);

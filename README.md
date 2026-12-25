@@ -7,6 +7,7 @@ SHA は「シャーッ！」、256 は飼えるレッサーパンダの上限で
 
 ## 遊び方
 
+- **クリスマス**　時計の下のプレゼントを何度か開けてみよう。エディタには「サンタ」や「プレゼント」と書いてみてね。設定で雪景色とサンタ帽をオフにすると、いつもの草原に戻ります。
 - **なでる、つまむ**　クリックでなでて、長押しやドラッグで抱っこ。ウィンドウの上にも置けます。鳴き声は初期設定でオフ。右上のスピーカーでオンにできます。
 - **仕事をする**　エディタに「仕事」や「お弁当」と書いて、少し待ってみてください。大事なメモは先にテキストファイルで保存しておきましょう。
 - **警備を頼む**　上部の「SHA-256」から「256匹で訓練」を選ぶと、助っ人が集合します。実際のセキュリティ機能はありません。
@@ -41,6 +42,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 [Play in your browser](https://lesser-panda-os.dueyama.chatgpt.site/)
 
 A pixel desktop where red pandas change “work” to “nap” in your notes.
+Open the gift under the clock, or type “Santa” in the editor. Turn off Christmas snow and Santa hats in Settings to return to the meadow.
 Click to pet a panda, drag one onto a window, or type “lunch” in the editor.
 The speaker enables sound. Open the gamepad for Lesser Sweeper and Solitaire.
 The SHA-256 button summons a 256-panda hiss drill. It provides no security protection.
