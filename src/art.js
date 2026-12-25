@@ -69,7 +69,12 @@ const sprites = new Map();
 function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
   let key = [id % 12, pose, blink, wag, festive].join();
   if (sprites.has(key)) return sprites.get(key);
-  let c = canvas(108, pose === "boo" ? 128 : pose === "held" ? 114 : 90),
+  const cheering = pose === "cheer",
+    notice = pose === "notice",
+    droop = pose === "droop",
+    wide = cheering || notice,
+    raised = pose === "boo" || wide;
+  let c = canvas(wide ? 132 : 108, raised ? 128 : pose === "held" ? 114 : 90),
     { g, r, e, p, stroke } = pen(c);
   const [fur, shade, light] = [
     ["#fa7835", "#c84324", "#ffad4b"],
@@ -84,13 +89,17 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
     black = "#351e29";
   let angry = pose === "boo",
     sleep = pose === "nap",
-    happy = pose === "love",
+    happy = pose === "love" || pose === "cheer",
     eat = pose === "eat" || pose.startsWith("snack-"),
     hi = pose === "wave";
-  if (angry) g.translate(0, 38);
+  if (raised) g.translate(wide ? 18 : 0, 38);
   // striped tail
   g.save();
-  g.translate(0, wag * 1.5);
+  if (droop) {
+    g.translate(69, 76);
+    g.rotate(0.37);
+    g.translate(-69, -76);
+  } else g.translate(0, wag * 1.5);
   e(shade, 73, 76, 20, 8);
   e(shade, 87, 69, 13, 13);
   e(shade, 94, 60, 10, 12);
@@ -127,12 +136,12 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
   );
   p(white, 86, 54, 91, 48, 98, 48, 101, 51, 94, 51);
   g.restore();
-  let up = angry ? 46 : 0;
+  let up = raised ? 46 : 0;
   e(ink, 44, 65 - up / 2, 26, 20 + up / 2);
   e(shade, 44, 64 - up / 2, 24, 19 + up / 2);
   e(foot, 44, 66 - up / 2, 20, 17 + up / 2);
   e(choco, 44, 67 - up / 2, 14, 12 + up / 2);
-  if (angry) {
+  if (raised) {
     e(dark, 44, 39, 26, 35);
     e(black, 44, 41, 22, 32);
     e(dark, 44, 64, 24, 9);
@@ -140,18 +149,55 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
     r(black, 48, 62, 18, 18);
   }
   for (let side of [-1, 1]) {
-    let x = 44 + side * (angry ? 13 : 18);
+    let x = 44 + side * (raised ? 13 : 18);
     e(ink, x, 77, 9, 8);
     e(foot, x, 77, 7, 7);
-    if (!angry && !sleep) {
+    if (!raised && !sleep) {
       e("#dc8180", x, 79, 4, 3);
       r(tan, x - 4, 74, 2, 2);
       r(tan, x - 1, 73, 2, 2);
       r(tan, x + 2, 74, 2, 2);
     }
-    if (angry || (hi && side === 1)) {
+    if (raised || (hi && side === 1)) {
       let a = 44 + side * 40;
-      if (angry) {
+      if (cheering) {
+        const reach = 49 + side * wag;
+        const tip = 44 + side * reach,
+          height = -21 + side * wag;
+        p(
+          dark,
+          44 + side * 14,
+          24,
+          tip - side * 6,
+          height - 3,
+          tip + side * 6,
+          height - 3,
+          tip + side * 5,
+          9,
+          44 + side * 20,
+          42,
+        );
+        e(dark, tip, height, 10, 11);
+        e(foot, tip, height, 8, 9);
+        e("#ff95a1", tip, height + 2, 5, 4);
+        for (let j = -1; j <= 1; j++) r(tan, tip + 4 * j - 1, height - 6 + Math.abs(j), 3, 3);
+      } else if (notice) {
+        // Five poses take the paws from overhead to palm-up in front.
+        const tip = 44 + side * [49, 50, 49, 40, 26][wag];
+        const height = [-20, 0, 21, 39, 58][wag];
+        for (let i = 0; i <= 10; i++) {
+          const f = i / 10;
+          e(
+            dark,
+            Math.round((44 + side * 15) * (1 - f) + tip * f),
+            Math.round(24 * (1 - f) + height * f),
+            9,
+          );
+        }
+        e(foot, tip, height, 9, 9);
+        e(pink, tip, height + 2, 5, 4);
+        for (const j of [-1, 0, 1]) r(tan, tip + 4 * j - 1, height - 6 + Math.abs(j), 3, 3);
+      } else if (raised) {
         g.save();
         if (side === -1) {
           g.translate(89, 0);
@@ -172,7 +218,7 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
         r(tan, a, 31, 2, 2);
         r(tan, a + 3, 33, 2, 2);
       }
-    } else if (!eat) {
+    } else if (!eat && !droop) {
       e(dark, 44 + side * 9, 66, 7, 14);
       e(foot, 44 + side * 9, 65, 6, 12);
       r(choco, 43 + side * 9, 73, 3, 2);
@@ -194,10 +240,17 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
       q.g.translate(89, 0);
       q.g.scale(-1, 1);
     }
-    P(white, 12, 26, 10, 19, 10, 7, 12, 4, 18, 4, 26, 7, 33, 14, 32, 24);
-    P(tan, 12, 25, 12, 12, 15, 8, 21, 9, 30, 15, 24, 27);
-    P(foot, 14, 22, 14, 11, 17, 10, 23, 12, 28, 17, 22, 23);
-    P("#f28b78", 15, 22, 16, 14, 19, 14, 25, 19, 22, 23);
+    if (droop) {
+      P(white, 2, 23, 4, 17, 13, 13, 26, 14, 22, 30, 8, 35, 4, 32);
+      P(tan, 5, 22, 12, 16, 23, 17, 20, 28, 8, 32);
+      P(foot, 7, 23, 13, 19, 21, 19, 17, 28, 9, 30);
+      P("#f28b78", 9, 24, 14, 21, 20, 21, 16, 27, 9, 29);
+    } else {
+      P(white, 12, 26, 10, 19, 10, 7, 12, 4, 18, 4, 26, 7, 33, 14, 32, 24);
+      P(tan, 12, 25, 12, 12, 15, 8, 21, 9, 30, 15, 24, 27);
+      P(foot, 14, 22, 14, 11, 17, 10, 23, 12, 28, 17, 22, 23);
+      P("#f28b78", 15, 22, 16, 14, 19, 14, 25, 19, 22, 23);
+    }
     q.g.restore();
   }
   E(shade, 44, 36, 32, 24);
@@ -257,6 +310,11 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
       R(black, x - 4, 38, 9, 2);
       R(black, x - 5, 36, 2, 2);
       R(black, x + 4, 36, 2, 2);
+    } else if (notice || droop) {
+      E(black, x, 38, 6, 6);
+      R(droop ? "#88bdd8" : "#b17961", x - 3, 41, 7, 2);
+      R(white, x - 3, 34, 4, 4);
+      R(white, x + 2, 38, 2, 2);
     } else if (happy || eat) {
       R(black, x - 3, 35, 7, 2);
       R(black, x - 5, 37, 3, 3);
@@ -267,7 +325,9 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
       R(white, x - 2, 34, 3, 3);
       R(white, x + 1, 37, 1, 1);
     }
-    if (angry) {
+    if (droop) {
+      for (let i = 0; i < 8; i++) R(ink, x + s * (i - 4), 26 + Math.floor(i * 0.6), 2, 3);
+    } else if (angry) {
       for (let i = 0; i < 7; i++) R(black, x + s * (i - 4), 31 - Math.floor(i * 0.7), 2, 3);
     }
   }
@@ -278,6 +338,12 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
     E(black, m, 50, 5, 5);
     E(pink, m, 52, 3, 2);
     R(white, m + 2, 47, 2, 2);
+  } else if (notice) {
+    E(black, m, 51, 3, 4);
+    R(pink, m - 1, 51, 3, 2);
+  } else if (droop) {
+    R(black, m - 3, 49, 7, 3);
+    for (const side of [-1, 1]) R(black, m + 4 * side - 1, 51, 3, 3);
   } else if (!sleep) {
     if (id % 2 === 0 || happy) {
       E(ink, m, 49, 3, 4);
@@ -390,7 +456,16 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
       g.drawImage(h, 0, 9 - lift, 69, 54);
     }
     g.restore();
-  } else g.drawImage(h, 0, sleep ? 18 : angry ? -34 : 9);
+  } else if (droop) {
+    g.drawImage(h, 0, 12);
+    for (const x of [33, 55]) {
+      e(dark, x, 73, 10, 10);
+      e(foot, x, 72, 8, 8);
+      e("#f59090", x, 74, 5, 4);
+      for (const d of [-1, 0, 1]) r(tan, x + 4 * d - 1, 66 + Math.abs(d), 2, 3);
+    }
+  } else if (notice) g.drawImage(h, 0, -34 + [0, 0, 3, 8, 22][wag]);
+  else g.drawImage(h, 0, sleep ? 18 : raised ? -34 : 9);
   if (sleep) {
     for (let a of [31, 57]) {
       e(ink, a, 80, 8, 5);
@@ -398,8 +473,27 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
     }
   }
   if (eat) {
-    const snack = pose.slice(6);
-    if (snack === "lunch" || snack === "meal") {
+    const snack = pose.slice(6),
+      appleSnack = ["picnic", "bite", "munch"].includes(snack);
+    if (appleSnack) {
+      // Lift the fruit between the paws, then show the pale patch of a bite.
+      const lift = snack === "bite" ? 10 : snack === "munch" ? 3 : 0;
+      g.save();
+      g.translate(0, -lift);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(icon("apple"), 28, 47, 34, 34);
+      if (snack === "munch") {
+        e("#ffedbe", 51, 59, 5, 4);
+        e("#fff8dd", 53, 62, 4, 4);
+        r("#f6b459", 49, 63, 2, 1);
+      }
+      for (const a of [30, 59]) {
+        e(ink, a, 66, 7, 8);
+        e(foot, a, 65, 6, 7);
+        r(choco, a - 2, 60, 5, 3);
+      }
+      g.restore();
+    } else if (snack === "lunch" || snack === "meal") {
       r(ink, 29, 57, 31, 19);
       r("#e25c44", 30, 58, 29, 16);
       r(ink, 31, 59, 27, 11);
@@ -429,10 +523,11 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
       r(cream, 39, 64, 2, 6);
     } else
       g.drawImage(icon(snack === "gift" ? "present" : snack === "leaf" ? "leaf" : "apple"), 33, 52);
-    for (let a of [33, 57]) {
-      e(ink, a, 68, 6, 6);
-      e(foot, a, 67, 5, 5);
-    }
+    if (!appleSnack)
+      for (let a of [33, 57]) {
+        e(ink, a, 68, 6, 6);
+        e(foot, a, 67, 5, 5);
+      }
   }
   g.resetTransform();
   stroke(ink, 2);
@@ -488,6 +583,13 @@ function icon(name) {
       paw(r, 13, 10, "#c74840");
       for (let j = 4; j <= 15; j += 5) r(ink, 2, j, 5, 2);
       r("#f78638", 14, 19, 3, 4);
+      break;
+    case "bowl":
+      box(w, 15, 2, 5, 8);
+      box(w, 13, 10, 9, 11);
+      r("#e34d5d", 15, 7, 5, 2);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(icon("apple"), 0, 2, 21, 21);
       break;
     case "pin":
       box("#174654", 3, 2, 18, 20);

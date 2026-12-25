@@ -17,8 +17,9 @@ SHA は「シャーッ！」、256 は飼えるレッサーパンダの上限で
 
 ### 仕事をあきらめる
 
-下のゲームパッドから３つのゲームを開けます。スマホでも遊べます。
+下のゲームパッドから４つのゲームを開けます。スマホでも遊べます。
 
+- **[レッサーパンダボーリング](https://lesser-panda-os.dueyama.chatgpt.site/?app=bowling)**　リンゴを上にスワイプ。手前でそっと止まると、レッサーパンダたちが自分からころんと転がっておやつの時間です。左右キーで狙ってスペースでも遊べます。最後の１匹が万歳したら、ちょっと待ってみてね。
 - **[レッサー3Dピンボール](https://lesser-panda-os.dueyama.chatgpt.site/?app=pinball)**　「発射」かスペースを長押しして離し、台の左右をタップするか左右キーでしっぽを動かします。３匹に当てて S・H・A をそろえると３球に増え、マルチボール中は得点２倍！
 - **[レッサースイーパー](https://lesser-panda-os.dueyama.chatgpt.site/?app=sweeper)**　タップでマスを開きます。「旗」を押すと、寝ている子がいそうな場所に印をつけられます。
 - **[ソリティア](https://lesser-panda-os.dueyama.chatgpt.site/?app=solitaire)**　札と光った移動先を順番にタップするか、指でドラッグ。52枚すべてにレッサーパンダがいます。
@@ -60,8 +61,9 @@ The meadow follows your device’s local calendar. Try a different season in Set
 On January 1–3, open a New Year envelope for a fortune or type “Happy New Year” in the editor.
 On December 24–25, open a gift under the clock or type “Santa” in the editor.
 Click to pet a panda, drag one onto a window, or type “lunch” in the editor.
-The speaker enables sound. Open the gamepad for three touch-friendly games.
+The speaker enables sound. Open the gamepad for four touch-friendly games.
 
+- **[Red Panda Bowling](https://lesser-panda-os.dueyama.chatgpt.site/?app=bowling)** — Swipe up to roll an apple, or aim with the arrow keys and press Space. The apple comes to a gentle stop and the pandas tumble over for a snack. If one panda stays behind, watch what happens after the victory dance.
 - **[Red Panda 3D Pinball](https://lesser-panda-os.dueyama.chatgpt.site/?app=pinball)** — Hold and release Launch or Space. Tap either side of the table or use the arrow keys to flip. Hit all three pandas to light S, H and A for three balls and double points.
 - **[Lesser Sweeper](https://lesser-panda-os.dueyama.chatgpt.site/?app=sweeper)** — Tap a tile to open it. Switch to Flag to mark sleeping pandas.
 - **[Solitaire](https://lesser-panda-os.dueyama.chatgpt.site/?app=solitaire)** — Tap a card and a glowing destination or drag the cards.

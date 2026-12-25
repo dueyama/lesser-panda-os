@@ -138,6 +138,7 @@ soundInit();
 translateDesktop();
 const requestedApp = new URLSearchParams(location.search).get("app");
 const startupApp = new Map([
+  ["bowling", "bowl"],
   ["pinball", "pin"],
   ["diary", "diary"],
   ["sweeper", "sweep"],

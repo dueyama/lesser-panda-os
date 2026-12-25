@@ -1,0 +1,213 @@
+.window[data-app="bowl"] {
+  width: min(96vw, 560px, max(300px, calc((100dvh - var(--bar) - 184px) * 0.78)));
+  background: #1d1c40;
+  max-height: calc(100dvh - var(--bar) - 14px);
+}
+.window[data-app="bowl"] .title {
+  background: #ffa7ac;
+}
+.window[data-app="bowl"] .content {
+  position: relative;
+  color: #ffefd2;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  max-height: none;
+}
+.bowlLane {
+  width: 100%;
+  aspect-ratio: 640/820;
+  max-height: calc(100dvh - var(--bar) - 184px);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.bowlLane canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.bowlStats,
+.bowlControls,
+.bowlCard > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+}
+.bowlStats {
+  height: 59px;
+  line-height: 1.05;
+  text-align: center;
+  background: #171638;
+  padding: 4px 7px;
+}
+.bowlStats b,
+.bowlStats small {
+  display: block;
+}
+.bowlStats small {
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+.bowlStats b {
+  font: bold clamp(18px, 4.8vw, 23px) / 1 monospace;
+}
+.bowlStats div:nth-child(2) b {
+  color: #ffd774;
+}
+.bowlStats div:nth-child(3) b {
+  color: #89f9e1;
+}
+.bowlStats button,
+.bowlCard button {
+  min-height: 39px;
+  padding: 4px 9px;
+  color: #fff9cd;
+  border: 2px solid #d77fae;
+  background: #472749;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.bowlControls {
+  padding: 7px 13px 11px;
+  height: 60px;
+  gap: 10px;
+}
+.bowlControls button {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: #77e5cc;
+  box-shadow:
+    inset 0 3px #cbfff0,
+    0 4px #329a94;
+  color: #211d3f;
+  border: 2px solid #121333;
+  border-radius: 9px;
+  font-size: 18px;
+  touch-action: none;
+}
+.bowlControls .bowlGo,
+.bowlCard .bowlBack {
+  background: #ffbd63;
+  box-shadow:
+    inset 0 3px #fff1bb,
+    0 4px #b2674a;
+  color: #221937;
+  flex: 2;
+}
+.bowlControls button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.bowlControls button:disabled {
+  opacity: 0.68;
+}
+.bowlLive {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.bowlSheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: #0d1036c9;
+  overflow: auto;
+  text-align: center;
+  padding: 9px;
+}
+.bowlCard {
+  margin: auto;
+  background: #29204a;
+  border: 3px solid #ffcf77;
+  border-radius: 14px;
+  padding: 12px;
+  width: min(100%, 444px);
+}
+.bowlCard h2 {
+  color: #ffdf8c;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+.bowlCard p {
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.4;
+  margin: 9px 0;
+}
+.bowlGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+.bowlGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+  font-family: monospace;
+  background: #161432;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 16px;
+}
+.bowlGrid small {
+  font-size: 14px;
+  background: #584575;
+}
+.bowlGrid .cur small {
+  color: #181631;
+  background: #ffb868;
+}
+.bowlGrid span {
+  color: #8afae0;
+  height: 1.25em;
+  font-size: clamp(13px, 3vw, 16px);
+}
+.bowlGrid b {
+  font-size: 18px;
+  color: #fff1cf;
+  padding-bottom: 3px;
+}
+.bowlCard button {
+  flex: 1;
+  min-height: 43px;
+}
+@media (max-height: 510px) and (min-width: 505px) {
+  .window[data-app="bowl"] {
+    width: min(95vw, 650px);
+  }
+  .window[data-app="bowl"] .content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .bowlLane {
+    max-height: none;
+    height: calc(100dvh - var(--bar) - 64px);
+    width: auto;
+    max-width: calc(95vw - 192px);
+  }
+  .bowlStats,
+  .bowlControls {
+    flex-direction: column;
+    height: auto;
+    gap: 6px;
+  }
+  .bowlControls {
+    padding-inline: 7px;
+  }
+  .bowlControls button {
+    width: 100%;
+    max-height: 65px;
+    font-size: 16px;
+  }
+  .bowlControls .bowlGo {
+    white-space: normal;
+  }
+}

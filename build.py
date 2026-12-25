@@ -12,7 +12,7 @@ FONTS = ASSETS / "fonts"
 # The scripts share one scope. The last file starts the sound and language controls.
 SCRIPTS = (
     "art", "field", "christmas", "season", "newyear", "locale", "events", "os", "apps", "stroll", "words",
-    "pickup", "guard", "sound", "games", "diary", "pinball", "pin-art", "management",
+    "pickup", "guard", "sound", "games", "diary", "pinball", "pin-art", "bowl-game", "bowl-art", "bowling", "management",
 )
 
 
@@ -39,7 +39,7 @@ def build():
     js = insert(js, "CALL_BANK", json.dumps(calls))
 
     # Keep window styles before the desktop's narrow-screen overrides.
-    windows = read(SRC / "app.css") + "\n" + read(SRC / "games.css") + "\n" + read(SRC / "diary.css") + "\n" + read(SRC / "pin.css")
+    windows = read(SRC / "app.css") + "\n" + read(SRC / "games.css") + "\n" + read(SRC / "diary.css") + "\n" + read(SRC / "pin.css") + "\n" + read(SRC / "bowl.css")
     css = insert(read(SRC / "desktop.css"), "/* WINDOWCSS */", windows)
     css = insert(css, "FONTDATA", encode(FONTS / "DotGothic16-Regular.ttf"))
 

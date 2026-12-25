@@ -234,6 +234,38 @@ function diaryLines(day, page) {
         "ソリティアで５２匹、きれいに並んだ。点呼に時間がかかった。",
         "All 52 pandas lined up in Solitaire. Roll call took forever.",
       ),
+      picnic: L(
+        "リンゴを見て" + value + "匹がころん。着地したら、もうひとくち目をかじってた。",
+        value +
+          (value === 1 ? " panda rolled" : " pandas rolled") +
+          " over for the apple. We took a bite as soon as we landed.",
+      ),
+      lastpin: L(
+        who + "だけ残って「ぼくの勝ち！」って万歳。「あれ、ぼくのリンゴは？」って、耳がぺたん。",
+        who +
+          " did a victory dance. “Wait… where’s my apple?” Down went " +
+          (self ? "my" : "both") +
+          " ears.",
+      ),
+      strike: L(
+        "10匹でころん。大きなリンゴを分けっこした。芯は、じゃんけんで決めた。",
+        "All ten of us did a somersault. One enormous apple, ten happy tummies.",
+      ),
+      gutter: L(
+        "リンゴがガターへ。いい音だったので、みんなで拍手した。",
+        "The apple rolled into the gutter with a lovely rumble. We all clapped.",
+      ),
+      bowl: L(
+        "ボーリングで" +
+          value +
+          "点。" +
+          (record ? "新記録だ！ " : "") +
+          "ぼくらの考えた遊びが、今日のおやつになった。",
+        value +
+          " points at bowling. " +
+          (record ? "A new record! " : "") +
+          "The game we invented turned into a picnic.",
+      ),
       pin: L(
         "ピンボールで" +
           value +

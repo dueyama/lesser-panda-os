@@ -8,6 +8,7 @@ const sampleNote = () => ({
   ),
 });
 const makeLabels = () => ({
+  bowl: L("レッサーパンダボーリング", "Red Panda Bowling"),
   pin: L("レッサー3Dピンボール", "Red Panda 3D Pinball"),
   diary: L("日記", "Diary"),
   games: L("ゲーム", "Games"),
@@ -79,7 +80,7 @@ function control(id, text = labels[id], ic = id) {
   );
 }
 const iconsList =
-  "games pin diary sweep sol shield file note web book trash gear heart apple boo moon add".split(
+  "games bowl pin diary sweep sol shield file note web book trash gear heart apple boo moon add".split(
     " ",
   );
 let actions = {};
@@ -106,7 +107,7 @@ document.addEventListener("click", (ev) => {
   $$(".active").forEach((b) => b.classList.remove("active"));
   m.classList.add("active");
   menu.innerHTML = {
-    games: ["pin", "sweep", "sol"],
+    games: ["bowl", "pin", "sweep", "sol"],
     os: ["about", "guard", "chat", "gear", "stats", "help", "moon"],
     file: ["file", "note", "web", "book", "diary", "trash"],
     view: ["stats", "clock", "gear"],
