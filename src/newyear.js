@@ -290,6 +290,7 @@ function drawEnvelope(c) {
 }
 let lastFortune = -1;
 function openLuckyEnvelope() {
+  diaryEvent("lucky");
   const gifts = [
     L("大吉！ お年玉は笹256本。", "Great luck! 256 bamboo shoots."),
     L("寝吉！ お昼寝券、１年分。", "Nap luck! A whole year of naps."),

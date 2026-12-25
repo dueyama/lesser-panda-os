@@ -7,6 +7,7 @@ function shuffled(items) {
   return items;
 }
 function gameCheer(owner) {
+  diaryEvent(owner);
   playCall("pet", owner);
   const a = pets[0];
   if (a) burst(a.px, a.py - a.width * 0.8, "heart");

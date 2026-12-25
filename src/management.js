@@ -136,3 +136,11 @@ function packInfo() {
 
 soundInit();
 translateDesktop();
+const requestedApp = new URLSearchParams(location.search).get("app");
+const startupApp = new Map([
+  ["pinball", "pin"],
+  ["diary", "diary"],
+  ["sweeper", "sweep"],
+  ["solitaire", "sol"],
+]).get(requestedApp);
+if (startupApp) openApp(startupApp);

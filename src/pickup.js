@@ -174,6 +174,7 @@ function endPickup() {
     );
   }
   lastFriend = a.id;
+  diaryEvent(spot.ledge?.classList.contains("window") ? "perch" : "carry", a.id);
   lastEvent =
     nameOf(a.id) +
     L(

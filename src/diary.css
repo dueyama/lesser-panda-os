@@ -1,0 +1,164 @@
+.window[data-app="diary"] {
+  width: min(96vw, 504px);
+  background: #ffe2ae;
+}
+.window[data-app="diary"] .title {
+  background: #ffac91;
+}
+.diaryNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 5px 10px;
+}
+.diaryNav .btn {
+  min-width: 38px;
+  min-height: 40px;
+  padding: 2px 9px;
+}
+.diaryNav input {
+  width: 158px;
+  min-width: 0;
+  background: #fff8de;
+  border: 2px solid;
+  border-radius: 6px;
+  padding: 3px 6px;
+  text-align: center;
+  min-height: 35px;
+  cursor: pointer;
+}
+.journal {
+  position: relative;
+  margin: 3px 14px 7px;
+  padding: 17px 19px 13px 38px;
+  border: 2px solid #a35f45;
+  background: #fffbee;
+  box-shadow:
+    0 3px #edca94,
+    0 5px #93533e;
+  border-radius: 5px 14px 14px 5px;
+}
+.journal:before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 6px -10px;
+  width: 27px;
+  background: radial-gradient(
+      ellipse 14px 5px at 50% 50%,
+      #ffd16a 52%,
+      #884637 58% 86%,
+      transparent 93%
+    )
+    0 0/100% 27px repeat-y;
+}
+.journal:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 25px;
+  border-right: 1px dashed #f79b90;
+}
+.journalTop,
+.journalEnd,
+.journalNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.journalTop small {
+  color: #a34536;
+  font-size: 15px;
+}
+.journalTop img {
+  width: clamp(64px, 18vw, 89px);
+  height: 76px;
+  object-fit: contain;
+}
+.journalTop h2 {
+  font-size: clamp(20px, 5.3vw, 26px);
+  margin: 0;
+}
+.journalBody {
+  background: repeating-linear-gradient(transparent 0 29px, #d7dfd4 29px 30px);
+  line-height: 30px;
+  font-size: 17px;
+  margin: 8px 0 16px;
+}
+.journalBody p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.journalEnd {
+  font-size: 14px;
+  color: #965b40;
+}
+.pawStamp {
+  color: #ab2c39;
+  background: #ffe8d8;
+  min-height: 40px;
+  padding: 4px 9px;
+  gap: 4px;
+  border: 2px solid;
+  border-radius: 7px;
+  transform: rotate(-4deg);
+  font-size: 15px;
+}
+.pawStamp img {
+  width: 23px;
+}
+.pawStamp:disabled {
+  border: 3px double;
+  color: #bf3641;
+  background: transparent;
+  cursor: default;
+  opacity: 0.85;
+}
+.journalNote {
+  padding: 8px 16px 12px;
+  font-size: 13px;
+}
+.eraseDiary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-height: 521px) {
+  #apps {
+    gap: clamp(3px, 1.5vh, 23px);
+    top: calc(var(--bar) + 1.65vh);
+  }
+  #apps img {
+    width: clamp(32px, 6.6vh, 76px);
+    aspect-ratio: 1;
+  }
+  #apps button {
+    padding-block: 2px;
+  }
+}
+@media (min-width: 741px) and (min-height: 521px) and (max-height: 760px) {
+  #apps {
+    gap: 0.65vh;
+  }
+  #apps button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 385px) {
+  .diaryNav {
+    gap: 4px;
+  }
+  .diaryNav .btn {
+    padding: 2px 5px;
+  }
+  .journal {
+    margin-inline: 10px;
+    padding-right: 10px;
+    padding-left: 31px;
+  }
+  .journalBody {
+    font-size: 16px;
+  }
+  .journalEnd span {
+    font-size: 13px;
+  }
+}

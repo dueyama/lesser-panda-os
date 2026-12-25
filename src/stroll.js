@@ -165,6 +165,7 @@ function stepPet(a, t, dt) {
       tr.pose = Math.random() < 0.13 ? "nap" : "sit";
       if (node && node.classList.contains("window") && !tr.crossed) {
         lastFriend = a.id;
+        diaryEvent("climb", a.id);
         lastEvent =
           nameOf(a.id) +
           L("が", " climbed onto the ") +

@@ -181,6 +181,7 @@ function guard(c, w) {
         scenario[1] +
         L("」に威嚇した。", ".");
       if (!grip && mode === "sit") showPose("boo", 2900);
+      diaryEvent("drill", null, count);
       chorusLabels(c, count);
       hiss(count, "guard");
     } else {

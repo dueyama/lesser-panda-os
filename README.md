@@ -13,7 +13,19 @@ SHA は「シャーッ！」、256 は飼えるレッサーパンダの上限で
 - **なでる、つまむ**　クリックでなでて、長押しやドラッグで抱っこ。ウィンドウの上にも置けます。鳴き声は初期設定でオフ。右上のスピーカーでオンにできます。
 - **仕事をする**　エディタに「仕事」や「お弁当」と書いて、少し待ってみてください。大事なメモは先にテキストファイルで保存しておきましょう。
 - **警備を頼む**　上部の「SHA-256」から「256匹で訓練」を選ぶと、助っ人が集合します。実際のセキュリティ機能はありません。
-- **仕事をあきらめる**　下のゲームパッドから「レッサースイーパー」と、52枚すべてがレッサーパンダの「ソリティア」で遊べます。
+- **[日記](https://lesser-panda-os.dueyama.chatgpt.site/?app=diary)**　今日の当番が、お弁当を分けてもらったことやピンボールの自己ベストを書きます。読んだら肉球を押してみてね。翌日の当番が見つけます。
+
+### 仕事をあきらめる
+
+下のゲームパッドから３つのゲームを開けます。スマホでも遊べます。
+
+- **[レッサー3Dピンボール](https://lesser-panda-os.dueyama.chatgpt.site/?app=pinball)**　「発射」かスペースを長押しして離し、台の左右をタップするか左右キーでしっぽを動かします。３匹に当てて S・H・A をそろえると３球に増え、マルチボール中は得点２倍！
+- **[レッサースイーパー](https://lesser-panda-os.dueyama.chatgpt.site/?app=sweeper)**　タップでマスを開きます。「旗」を押すと、寝ている子がいそうな場所に印をつけられます。
+- **[ソリティア](https://lesser-panda-os.dueyama.chatgpt.site/?app=solitaire)**　札と光った移動先を順番にタップするか、指でドラッグ。52枚すべてにレッサーパンダがいます。
+
+### 保存とプライバシー
+
+日記はこの機能を初めて使った日から、このブラウザの中で作られます。遊びの種類や点数などを記録し、定型文を組み合わせます。日記にメモの本文や閲覧先は保存せず、生成AIは使いません。開かなかった日は、あとからページをめくると「お留守番」のお話が読めます。日記だけを消すこともできます。
 
 表示言語はブラウザに合わせて日本語か英語になります。設定から手動でも切り替えられます。
 メモや設定はブラウザに保存されます。笹ブラウザの外部ページや検索はそれぞれのサイトに接続します。
@@ -48,7 +60,16 @@ The meadow follows your device’s local calendar. Try a different season in Set
 On January 1–3, open a New Year envelope for a fortune or type “Happy New Year” in the editor.
 On December 24–25, open a gift under the clock or type “Santa” in the editor.
 Click to pet a panda, drag one onto a window, or type “lunch” in the editor.
-The speaker enables sound. Open the gamepad for Lesser Sweeper and Solitaire.
+The speaker enables sound. Open the gamepad for three touch-friendly games.
+
+- **[Red Panda 3D Pinball](https://lesser-panda-os.dueyama.chatgpt.site/?app=pinball)** — Hold and release Launch or Space. Tap either side of the table or use the arrow keys to flip. Hit all three pandas to light S, H and A for three balls and double points.
+- **[Lesser Sweeper](https://lesser-panda-os.dueyama.chatgpt.site/?app=sweeper)** — Tap a tile to open it. Switch to Flag to mark sleeping pandas.
+- **[Solitaire](https://lesser-panda-os.dueyama.chatgpt.site/?app=solitaire)** — Tap a card and a glowing destination or drag the cards.
+
+The pandas take turns writing the [Diary](https://lesser-panda-os.dueyama.chatgpt.site/?app=diary). Stamp a page and check back the next day.
+The diary uses preset lines about play events and scores stored in this browser. It never saves your text or browsing history and needs no AI service.
+Days away are filled with fictional stories when you turn to those pages. You can clear the diary separately.
+
 The SHA-256 button summons a 256-panda hiss drill. It provides no security protection.
 
 Run the two commands above with Python 3.9 or later. The build uses only the standard library.

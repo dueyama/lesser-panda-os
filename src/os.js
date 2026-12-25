@@ -8,6 +8,8 @@ const sampleNote = () => ({
   ),
 });
 const makeLabels = () => ({
+  pin: L("レッサー3Dピンボール", "Red Panda 3D Pinball"),
+  diary: L("日記", "Diary"),
   games: L("ゲーム", "Games"),
   sweep: L("レッサースイーパー", "Lesser Sweeper"),
   sol: L("ソリティア", "Solitaire"),
@@ -77,7 +79,9 @@ function control(id, text = labels[id], ic = id) {
   );
 }
 const iconsList =
-  "games sweep sol shield file note web book trash gear heart apple boo moon add".split(" ");
+  "games pin diary sweep sol shield file note web book trash gear heart apple boo moon add".split(
+    " ",
+  );
 let actions = {};
 function act(id) {
   $("#menu").hidden = true;
@@ -102,9 +106,9 @@ document.addEventListener("click", (ev) => {
   $$(".active").forEach((b) => b.classList.remove("active"));
   m.classList.add("active");
   menu.innerHTML = {
-    games: ["sweep", "sol"],
+    games: ["pin", "sweep", "sol"],
     os: ["about", "guard", "chat", "gear", "stats", "help", "moon"],
-    file: ["file", "note", "web", "book", "trash"],
+    file: ["file", "note", "web", "book", "diary", "trash"],
     view: ["stats", "clock", "gear"],
   }[m.dataset.menu]
     .map((k) => control(k, labels[k], k === "guard" ? "shield" : k))
@@ -126,7 +130,9 @@ $$("[data-img]").forEach((i) => (i.outerHTML = art(i.dataset.img)));
 $("header i")?.remove();
 function launchers() {
   $("header [data-menu=games]").textContent = labels.games;
-  $("#apps").innerHTML = ["file", "note", "web", "book", "trash"].map((k) => control(k)).join("");
+  $("#apps").innerHTML = ["file", "note", "web", "book", "diary", "trash"]
+    .map((k) => control(k))
+    .join("");
   $("#dock").innerHTML = ["heart", "apple", "boo", "moon", "add", "games", "gear"]
     .map(
       (k) =>
@@ -168,7 +174,10 @@ function tick() {
   let d = new Date(),
     t = [d.getHours(), d.getMinutes()].map((x) => ("0" + x).slice(-2)).join(":");
   const sameDay = calendarDay === d.toDateString();
-  if (!sameDay) syncSeason(d);
+  if (!sameDay) {
+    syncSeason(d);
+    diaryTick();
+  }
   if (sameDay && t === $("#smallTime").textContent) return;
   $("#smallTime").textContent = t;
   $("#date").textContent = L(
@@ -386,6 +395,7 @@ function play(k, id) {
     notify(L("あと５分だけ……", "Five more minutes…"));
     return;
   }
+  diaryEvent({ heart: "pet", apple: "apple", boo: "boo", moon: "nap" }[k], id ?? null);
   const pose = { heart: "love", apple: "eat", boo: "boo", moon: "nap" }[k];
   showPose(pose, k === "moon" ? 0 : k === "boo" ? 3800 : 2800);
   if (k === "heart") friendlyCall("pet", pets.find((a) => a.id === id) || pets[0]);
@@ -439,6 +449,7 @@ function addPet(amount = 1) {
   readings();
   let last = pets.at(-1);
   lastFriend = last.id;
+  diaryEvent("join", last.id);
   lastEvent = nameOf(last.id) + L("が草原にやって来た。", " just arrived in the meadow.");
   last.b.animate(
     [
@@ -476,7 +487,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pageshow", tick);
 launchers();
-tick();
+// translateDesktop draws the first clock once all the apps have loaded.
 setInterval(tick, 1000);
 meadow();
 readings();

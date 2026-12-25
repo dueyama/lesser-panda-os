@@ -92,6 +92,8 @@ addEventListener("keydown", (e) => {
 });
 const views = {
   guard,
+  diary,
+  pin,
   sweep,
   sol,
   about: (c) => {
@@ -101,7 +103,7 @@ const views = {
       "<h2>" +
       document.title +
       '</h2><b class="version">' +
-      L("v1.8.0　「今年もよろシャー！」", "v1.8.0 · Happy New Hiss!") +
+      L("v1.9.0　「しっぽで発シャー！」", "v1.9.0 · Tails at full tilt!") +
       "</b><p>" +
       shaMotto() +
       "</p>" +
@@ -141,8 +143,8 @@ const views = {
   help: (c) =>
     (c.innerHTML =
       L(
-        '<div class="pad"><h2>草原の使い方</h2><p>下のゲームパッドから、レッサースイーパーとソリティアで遊べます。ウィンドウを閉じても、このページを開いている間は続きから遊べます。</p><p>最初は音がオフです。上のスピーカーで鳴き声をオンにしてみてね。設定では音量を変えたり、３つの声を聴き比べたりできます。「SHA-256」を押すと警備隊が集合。脅威を発見すると全員で威嚇します。256匹での訓練には助っ人が来るので、図鑑の数は変わりません。</p><p>クリックでなでると「くるる〜」。長押しやドラッグで抱っこすると「キュッ！」。影を目印に、草原や窓の上にそっと置いてね。ハートで全員をなでて、りんごでおやつ。中央の両手を上げた顔で一斉に威嚇します。月をもう一度押すと起きます。</p><p>８回遊ぶか、画面を開いて５分たつと、12匹まで１匹ずつ増えます。それ以上は＋の顔や図鑑から、最大256匹まで呼んでね。草原には一度に12匹まで出て、図鑑から入れ替えられます。設定や図鑑で最初の２匹に戻せます。</p><p>草原を押すと近くの子が走ってきます。窓を開いたら、上にも注目！</p><p>エディタに「お弁当」「疲れた」「眠い」などと書いてみてね。「仕事」で手を止めると、休憩に書き換えられます。「元に戻す」で直せます。笹ブラウザでは「威嚇」「寝る」を選んで場所を指定してください。</p><p>メモと図鑑はこのブラウザに保存されます。おしゃべりは定型の返事です。会話の続きは自分のChatGPTに持っていけます。</p>',
-        '<div class="pad"><h2>Life in the meadow</h2><p>Use the gamepad in the dock to play Lesser Sweeper and Solitaire. Close and reopen either game to resume while this page is open.</p><p>Sound starts off. Tap the speaker to hear the pandas. Adjust the volume and preview all three calls in Settings. Click SHA-256 in the menu bar to call the Hiss Patrol. Everyone stands up when they spot trouble. Borrow extra pandas for a drill without changing your Panda Book.</p><p>Click to pet a panda and hear it purr. Hold or drag to pick it up with a squeak. Follow the shadow to set it down on the grass or a window. The heart pets everyone. The apple gives them a snack. Pick the face with raised paws for a standoff. Tap the moon again to wake everyone up.</p><p>A new panda arrives after eight play sessions or five minutes, up to 12. Use the + face or Panda Book to invite up to 256. The meadow fits 12 at a time. Switch groups in the Panda Book, or return to the original pair there or in Settings.</p><p>Click the grass to call a nearby panda. Open a window and watch its top edge!</p><p>Type “lunch”, “tired” or “sleepy” in the Editor. Pause after “work” and someone may sneak in a nap. Undo puts your text back. In Bamboo Web, select Paws up or Nap, then pick a spot.</p><p>Notes and pandas stay in this browser. Chat uses preset replies. You can copy the conversation to your own ChatGPT.</p>',
+        '<div class="pad"><h2>草原の使い方</h2><p>下のゲームパッドから、レッサー3Dピンボール、レッサースイーパー、ソリティアで遊べます。ピンボールは発射ボタンかスペースを長押しして離し、左右キーか台の左右を押して打ちます。３匹に当てると３球に増えて得点２倍！</p><p>「日記」は日替わりの当番制。いっしょに遊ぶと今日のページに書き足します。お留守番の日は想像のお話です。読んだら肉球スタンプを押してね。</p><p>ゲームを閉じても、このページを開いている間は続きから遊べます。</p><p>最初は音がオフです。上のスピーカーで鳴き声をオンにしてみてね。設定では音量を変えたり、３つの声を聴き比べたりできます。「SHA-256」を押すと警備隊が集合。脅威を発見すると全員で威嚇します。256匹での訓練には助っ人が来るので、図鑑の数は変わりません。</p><p>クリックでなでると「くるる〜」。長押しやドラッグで抱っこすると「キュッ！」。影を目印に、草原や窓の上にそっと置いてね。ハートで全員をなでて、りんごでおやつ。中央の両手を上げた顔で一斉に威嚇します。月をもう一度押すと起きます。</p><p>８回遊ぶか、画面を開いて５分たつと、12匹まで１匹ずつ増えます。それ以上は＋の顔や図鑑から、最大256匹まで呼んでね。草原には一度に12匹まで出て、図鑑から入れ替えられます。設定や図鑑で最初の２匹に戻せます。</p><p>草原を押すと近くの子が走ってきます。窓を開いたら、上にも注目！</p><p>エディタに「お弁当」「疲れた」「眠い」などと書いてみてね。「仕事」で手を止めると、休憩に書き換えられます。「元に戻す」で直せます。笹ブラウザでは「威嚇」「寝る」を選んで場所を指定してください。</p><p>メモと図鑑はこのブラウザに保存されます。おしゃべりは定型の返事です。会話の続きは自分のChatGPTに持っていけます。</p>',
+        '<div class="pad"><h2>Life in the meadow</h2><p>Use the gamepad for Red Panda 3D Pinball, Lesser Sweeper and Solitaire. Close and reopen a game to resume while this page is open. Hold and release Launch or Space. Use the arrow keys or tap either half of the table to flip. Hit all three pandas to unlock three balls and double points!</p><p>Open the Diary to see who’s writing today. Play together to add memories. Days away get little imaginary stories. Leave a paw stamp after reading.</p><p>Sound starts off. Tap the speaker to hear the pandas. Adjust the volume and preview all three calls in Settings. Click SHA-256 in the menu bar to call the Hiss Patrol. Everyone stands up when they spot trouble. Borrow extra pandas for a drill without changing your Panda Book.</p><p>Click to pet a panda and hear it purr. Hold or drag to pick it up with a squeak. Follow the shadow to set it down on the grass or a window. The heart pets everyone. The apple gives them a snack. Pick the face with raised paws for a standoff. Tap the moon again to wake everyone up.</p><p>A new panda arrives after eight play sessions or five minutes, up to 12. Use the + face or Panda Book to invite up to 256. The meadow fits 12 at a time. Switch groups in the Panda Book, or return to the original pair there or in Settings.</p><p>Click the grass to call a nearby panda. Open a window and watch its top edge!</p><p>Type “lunch”, “tired” or “sleepy” in the Editor. Pause after “work” and someone may sneak in a nap. Undo puts your text back. In Bamboo Web, select Paws up or Nap, then pick a spot.</p><p>Notes and pandas stay in this browser. Chat uses preset replies. You can copy the conversation to your own ChatGPT.</p>',
       ) +
       control("chat") +
       "</div>"),
@@ -578,6 +580,7 @@ function editor(c, w) {
               )
             : L("おやつを待っている。", "I’m waiting for a snack.");
           move(yes ? "eat" : "sit", x, y);
+          if (yes) diaryEvent(react.kind === "lunch" ? "lunch" : "share", id);
           if (yes) visitor.querySelector("img").src = panda(id, "snack-" + react.kind).toDataURL();
           exit = setTimeout(cancel, 2900);
         }
@@ -626,6 +629,7 @@ function editor(c, w) {
               "I changed the plan in the Editor to make room for a break.",
             );
         let start = pos - old.length;
+        diaryEvent(manual ? "swap" : "edit", id);
         ed.setRangeText(fresh, start, pos, "end");
         sync();
         undo.disabled = false;
@@ -729,6 +733,7 @@ function browserApp(c, w) {
   function visit(x, y, m) {
     clear();
     let id = Math.floor(Math.random() * state.count);
+    diaryEvent(m === "nap" ? "web" : "boo", id);
     lastFriend = id;
     lastEvent =
       m === "boo"
@@ -992,6 +997,7 @@ function renderChat(c) {
     ) {
       shared = form.dataset.ask;
       msg = shareSnack(shared);
+      diaryEvent(shared === "lunch" ? "lunch" : "share", id);
       m = "eat";
       form.dataset.ask = "";
     } else if (form.dataset.ask && /だめ|ダメ|あとで|またね|\b(?:no|later|not now)\b/i.test(t)) {

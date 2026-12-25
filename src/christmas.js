@@ -346,6 +346,7 @@ function holidayLabel() {
   button.setAttribute("aria-label", button.title);
 }
 function openPresent() {
+  diaryEvent("present");
   const [pose, reply] = [
     ["gift", L("メリークリスまシャー！ 笹で包んだよ。", "Merry Hissmas! I wrapped it in bamboo.")],
     ["sweet", L("ケーキ、ひとくちだけ……もうひとくち。", "Just one bite of cake… and one more.")],
