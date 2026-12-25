@@ -101,7 +101,7 @@ const views = {
       "<h2>" +
       document.title +
       '</h2><b class="version">' +
-      L("v1.7.0　「メリークリスまシャー！」", "v1.7.0 · Merry Hissmas!") +
+      L("v1.8.0　「今年もよろシャー！」", "v1.8.0 · Happy New Hiss!") +
       "</b><p>" +
       shaMotto() +
       "</p>" +
@@ -164,7 +164,6 @@ const views = {
         .join("") +
       "</div>" +
       [
-        ["christmas", L("クリスマスの雪景色とサンタ帽", "Christmas snow and Santa hats")],
         ["roam", L("自由に歩き回る", "Let pandas roam")],
         ["auto", L("仲間が自然に増える", "Let pandas join on their own")],
         ["prank", L("エディタの言葉に反応する", "React to words in the Editor")],
@@ -195,18 +194,16 @@ const views = {
       ) +
       control("help") +
       "</div></div>";
+    seasonControls(c);
     languageControls(c);
     soundControls(c);
     c.querySelector(".resetPack").onclick = () => resetPack(c);
     $$("#themes button").forEach((b, i) => {
       let theme = ["peach", "spring", "dusk"][i];
-      b.classList.toggle("selected", !state.christmas && theme === state.theme);
+      b.classList.toggle("selected", season === "meadow" && theme === state.theme);
       b.onclick = () => {
         document.body.className = state.theme = theme;
-        state.christmas = false;
-        meadow();
-        animatePets();
-        save();
+        chooseSeason("meadow");
         views.gear(c);
       };
     });
@@ -217,12 +214,6 @@ const views = {
           if (k in state) state[k] = b.checked;
           else $("#" + (k === "stats" ? "status" : k)).hidden = !b.checked;
           save();
-          if (k === "christmas") {
-            meadow();
-            animatePets();
-            views.gear(c);
-            return;
-          }
           if ($("#prank")) {
             $("#prank").checked = state.prank;
             $("#prank").onchange();

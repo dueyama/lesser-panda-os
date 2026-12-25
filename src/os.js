@@ -40,13 +40,13 @@ let state = {
   prank: true,
   auto: true,
   theme: "peach",
-  christmas: true,
   notes: [sampleNote()],
   current: 1,
 };
 try {
   Object.assign(state, JSON.parse(localStorage.getItem("panda2")));
 } catch {}
+syncSeason(new Date(), true);
 function save() {
   try {
     localStorage.setItem("panda2", JSON.stringify(state));
@@ -167,7 +167,9 @@ function readings() {
 function tick() {
   let d = new Date(),
     t = [d.getHours(), d.getMinutes()].map((x) => ("0" + x).slice(-2)).join(":");
-  if (t === $("#smallTime").textContent) return;
+  const sameDay = calendarDay === d.toDateString();
+  if (!sameDay) syncSeason(d);
+  if (sameDay && t === $("#smallTime").textContent) return;
   $("#smallTime").textContent = t;
   $("#date").textContent = L(
     d.getMonth() + 1 + "月" + d.getDate() + "日（" + "日月火水木金土"[d.getDay()] + "）",
@@ -468,10 +470,14 @@ function refresh() {
   position();
   clampWindows();
 }
-$("#unwrap").onclick = openPresent;
+$("#unwrap").onclick = () => (season === "newyear" ? openLuckyEnvelope() : openPresent());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) tick();
+});
+window.addEventListener("pageshow", tick);
 launchers();
 tick();
-setInterval(tick, 5000);
+setInterval(tick, 1000);
 meadow();
 readings();
 mount();

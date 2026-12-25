@@ -1341,7 +1341,7 @@ header #shaBadge:active {
 #unwrap {
   display: none;
 }
-.christmas #flurries {
+.holiday #flurries {
   display: block;
   position: fixed;
   inset: 0;
@@ -1349,23 +1349,23 @@ header #shaBadge:active {
   height: 100%;
   pointer-events: none;
 }
-.christmas body #field {
+.holiday body #field {
   filter: none;
 }
-.christmas #date {
+.holiday #date {
   color: #fff8cc;
   text-shadow:
     0 2px #283262,
     1px 0 #283262,
     -1px 0 #283262;
 }
-.christmas #digits {
+.holiday #digits {
   filter: drop-shadow(0 4px 0 #c24652);
 }
-.christmas #clock {
+.holiday #clock {
   top: calc(var(--bar) + 6vh);
 }
-.christmas #unwrap {
+.holiday #unwrap {
   display: flex;
   font:
     clamp(14px, 2.1vh, 21px) dot,
@@ -1384,12 +1384,12 @@ header #shaBadge:active {
   letter-spacing: 0.6px;
   z-index: 2;
 }
-.christmas #unwrap:hover,
-.christmas #unwrap:focus-visible {
+.holiday #unwrap:hover,
+.holiday #unwrap:focus-visible {
   background: #d5364c;
   outline-color: #fff9cb;
 }
-.christmas #unwrap:active {
+.holiday #unwrap:active {
   translate: 0 3px;
 }
 #unwrap img {
@@ -1408,15 +1408,15 @@ header #shaBadge:active {
     transform: translateY(-2px) rotate(8deg);
   }
 }
-.christmas #status .title {
+.holiday #status .title {
   background: #a4293e;
   color: #fff7da;
   border-color: var(--ink);
 }
-.christmas #status .ctrl {
+.holiday #status .ctrl {
   color: var(--ink);
 }
-.christmas #dock {
+.holiday #dock {
   border-color: #21554d;
   background: #fff7df;
   box-shadow:
@@ -1424,7 +1424,7 @@ header #shaBadge:active {
     0 8px #37588832,
     inset 0 -4px #e6cfac;
 }
-.christmas #apps button {
+.holiday #apps button {
   color: #fff9df;
   text-shadow:
     1px 1px #17274f,
@@ -1433,73 +1433,107 @@ header #shaBadge:active {
     -1px 1px #17274f,
     0 2px #17274f;
 }
-.christmas .pet:before {
+.holiday .pet:before {
   background: #5167a15e;
 }
-.christmas header {
+.holiday header {
   border-color: #21554d;
 }
-.christmas #heart {
+.holiday #heart {
   margin-bottom: 3.4vh;
 }
 @media (min-width: 741px) and (max-height: 670px) {
-  .christmas #clock {
+  .holiday #clock {
     top: calc(var(--bar) + 4vh);
     gap: 4px;
   }
-  .christmas #digits {
+  .holiday #digits {
     width: 28vh;
     min-width: 150px;
   }
 }
 @media (max-width: 740px) {
-  .christmas #clock {
+  .holiday #clock {
     top: calc(var(--bar) + 3.5vh);
     gap: 4px;
   }
-  .christmas #digits {
+  .holiday #digits {
     width: min(43vw, 23vh);
   }
-  .christmas #unwrap {
+  .holiday #unwrap {
     font-size: 13px;
     gap: 3px;
     padding: 3px 5px;
   }
-  .christmas #status {
+  .holiday #status {
     top: calc(var(--bar) + 23vh);
   }
-  .christmas #talkIcon {
+  .holiday #talkIcon {
     top: calc(var(--bar) + 23vh + 126px);
   }
 }
 @media (max-height: 580px) {
-  .christmas #unwrap {
+  .holiday #unwrap {
     font-size: 13px;
     height: 29px;
   }
-  .christmas #clock {
+  .holiday #clock {
     gap: 4px;
   }
-  .christmas #digits {
+  .holiday #digits {
     width: 23vh;
     min-width: 108px;
   }
 }
 @media (max-height: 455px) {
-  .christmas #unwrap {
+  .holiday #unwrap {
     position: absolute;
     left: calc(100% + 7px);
     top: 6px;
   }
-  .christmas #unwrap span {
+  .holiday #unwrap span {
     display: none;
   }
 }
-.christmas:has(.pet[data-mode="boo"]) #unwrap {
+.holiday:has(.pet[data-mode="boo"]) #unwrap {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
   #unwrap img {
     animation: none;
   }
+}
+.newyear #date {
+  color: #6c2132;
+  text-shadow:
+    0 2px #fff3c4,
+    1px 0 #fff3c4,
+    -1px 0 #fff3c4;
+}
+.newyear #digits {
+  filter: drop-shadow(0 4px 0 #a82c3f);
+}
+.newyear #apps button {
+  color: #fff7d3;
+  text-shadow:
+    1px 1px #55213a,
+    -1px -1px #55213a,
+    1px -1px #55213a,
+    -1px 1px #55213a,
+    0 2px #55213a;
+}
+.newyear #status .title {
+  background: #ac233b;
+}
+.newyear #dock {
+  border-color: #963045;
+  box-shadow:
+    0 4px #732b35,
+    0 8px #b5493332,
+    inset 0 -4px #e6cfac;
+}
+.newyear .pop {
+  background: #fff5d1;
+  border-color: #a32338;
+  min-width: min(340px, 88vw);
 }

@@ -42,7 +42,11 @@ function suspects() {
 function patrolField() {
   const scene = canvas(400, 206),
     { r, e } = pen(scene);
-  if (state.christmas) {
+  if (season === "newyear") {
+    dawnLandscape(scene, 400, 206, true);
+    return scene;
+  }
+  if (season === "christmas") {
     winterScenePatrol(scene);
     return scene;
   }
@@ -87,7 +91,7 @@ function drawPatrol(c, scene, count, phase, elapsed) {
     if (up) standing++;
     const im = panda(i, pose, !up && (t + i * 11) % 36 === 34, ((t + i) % 5) - 2);
     const height = Math.round((size * im.height) / 108);
-    g.fillStyle = state.christmas ? "#91b1d9" : "#80b45e";
+    g.fillStyle = season !== "meadow" ? "#91b1d9" : "#80b45e";
     g.fillRect(
       x - Math.round(size * 0.38),
       y - 3,
@@ -111,8 +115,8 @@ function drawPatrol(c, scene, count, phase, elapsed) {
   c.dataset.count = count;
 }
 function guard(c, w) {
-  const roster = suspects(),
-    scene = patrolField();
+  const roster = suspects();
+  let scene = patrolField();
   c.innerHTML =
     '<div class="patrol"><div class="patrolName">' +
     art("shield") +
@@ -203,6 +207,10 @@ function guard(c, w) {
     }
     drawPatrol(squad, scene, count, current, elapsed);
   }
+  squad.refreshSeason = () => {
+    scene = patrolField();
+    paint();
+  };
   function begin(all) {
     if (scan.disabled) return;
     training = all;

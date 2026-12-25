@@ -66,7 +66,7 @@ function flower(r, x, y, a = "#fff9df", b = "#ffab38") {
   r(b, x - 1, y - 1, 3, 3);
 }
 const sprites = new Map();
-function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = state.christmas) {
+function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = season) {
   let key = [id % 12, pose, blink, wag, festive].join();
   if (sprites.has(key)) return sprites.get(key);
   let c = canvas(108, pose === "boo" ? 128 : pose === "held" ? 114 : 90),
@@ -411,6 +411,8 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = state.chr
       e("#d6603d", 54, 64, 3, 3);
       r(cream, 53, 63, 2);
       r("#ff9776", 31, 71, 27, 1);
+    } else if (snack === "envelope") {
+      g.drawImage(icon("envelope"), 33, 52);
     } else if (snack === "rice") {
       p(ink, 31, 71, 40, 55, 50, 55, 58, 71, 55, 76, 34, 76);
       p(cream, 33, 71, 41, 57, 49, 57, 56, 71, 53, 74, 35, 74);
@@ -435,7 +437,8 @@ function panda(id = 0, pose = "sit", blink = false, wag = 0, festive = state.chr
   g.resetTransform();
   stroke(ink, 2);
 
-  if (festive) c = santaHat(c, id, pose, wag);
+  if (festive === "christmas") c = santaHat(c, id, pose, wag);
+  if (festive === "newyear") c = mochiHat(c, id, pose, wag);
   sprites.set(key, c);
   return c;
 }
@@ -455,6 +458,9 @@ function icon(name) {
     r(k, x, y + 1, u, h - 2);
   }
   switch (name) {
+    case "envelope":
+      drawEnvelope(c);
+      break;
     case "present":
       box("#af2642", 3, 10, 18, 12);
       r("#ee4051", 4, 11, 15, 9);

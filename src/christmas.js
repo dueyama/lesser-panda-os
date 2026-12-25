@@ -334,6 +334,12 @@ function santaHat(body, id, pose, wag) {
 }
 function holidayLabel() {
   const button = $("#unwrap");
+  if (season === "newyear") {
+    button.innerHTML = art("envelope") + "<span>" + L("お年玉をひらく", "Open a gift") + "</span>";
+    button.title = button.textContent;
+    button.setAttribute("aria-label", button.title);
+    return;
+  }
   button.innerHTML =
     art("present") + "<span>" + L("メリークリスマス！", "Merry Christmas!") + "</span>";
   button.title = L("プレゼントを開ける", "Open a present");

@@ -7,7 +7,9 @@ SHA は「シャーッ！」、256 は飼えるレッサーパンダの上限で
 
 ## 遊び方
 
-- **クリスマス**　時計の下のプレゼントを何度か開けてみよう。エディタには「サンタ」や「プレゼント」と書いてみてね。設定で雪景色とサンタ帽をオフにすると、いつもの草原に戻ります。
+- **四季の草原**　端末の日付で春は桜、夏はひまわり、秋は紅葉、冬は椿が登場します。設定の「季節」で今日だけ景色を変えることもできます。
+- **お正月（1月1日〜3日）**　初日の出と鏡餅で新年をお祝い。時計の下のお年玉で運試し。エディタに「あけおめ」「お年玉」と書くと反応します。
+- **クリスマス（12月24日〜25日）**　時計の下のプレゼントを何度か開けてみよう。エディタには「サンタ」や「プレゼント」と書いてみてね。
 - **なでる、つまむ**　クリックでなでて、長押しやドラッグで抱っこ。ウィンドウの上にも置けます。鳴き声は初期設定でオフ。右上のスピーカーでオンにできます。
 - **仕事をする**　エディタに「仕事」や「お弁当」と書いて、少し待ってみてください。大事なメモは先にテキストファイルで保存しておきましょう。
 - **警備を頼む**　上部の「SHA-256」から「256匹で訓練」を選ぶと、助っ人が集合します。実際のセキュリティ機能はありません。
@@ -42,7 +44,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 [Play in your browser](https://lesser-panda-os.dueyama.chatgpt.site/)
 
 A pixel desktop where red pandas change “work” to “nap” in your notes.
-Open the gift under the clock, or type “Santa” in the editor. Turn off Christmas snow and Santa hats in Settings to return to the meadow.
+The meadow follows your device’s local calendar. Try a different season in Settings until midnight.
+On January 1–3, open a New Year envelope for a fortune or type “Happy New Year” in the editor.
+On December 24–25, open a gift under the clock or type “Santa” in the editor.
 Click to pet a panda, drag one onto a window, or type “lunch” in the editor.
 The speaker enables sound. Open the gamepad for Lesser Sweeper and Solitaire.
 The SHA-256 button summons a 256-panda hiss drill. It provides no security protection.

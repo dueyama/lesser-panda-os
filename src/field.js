@@ -8,10 +8,20 @@ function meadow() {
   const rnd = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296,
     pick = (a) => a[Math.floor(rnd() * a.length)];
   clearInterval(winterTimer);
-  document.documentElement.classList.toggle("christmas", state.christmas);
-  if (state.christmas) return winterScene(c, W, H, rnd, pick);
+  const classes = document.documentElement.classList;
+  classes.toggle("holiday", season !== "meadow");
+  classes.toggle("christmas", season === "christmas");
+  classes.toggle("newyear", season === "newyear");
+  if (season === "newyear") return newYearScene(c, W, H, rnd);
+  if (season === "christmas") return winterScene(c, W, H, rnd, pick);
   let sky = g.createLinearGradient(0, 0, 0, H * 0.69);
-  ["#f6acc3", "#ffbbb5", "#ffd8b3", "#fff2bb"].forEach((v, i) => sky.addColorStop(i / 3, v));
+  const skies = {
+    spring: ["#f296bc", "#ffb7ca", "#ffdece", "#fff2bb"],
+    summer: ["#5ca7e5", "#7cd5ff", "#b6edf8", "#fff5cb"],
+    autumn: ["#d67d90", "#ff995f", "#ffc75e", "#ffec99"],
+    winter: ["#f6acc3", "#ffbbb5", "#ffd8b3", "#fff2bb"],
+  };
+  skies[foliage].forEach((v, i) => sky.addColorStop(i / 3, v));
   r(sky, 0, 0, W, H);
   function cloud(x, y, w, h) {
     let q = [],
@@ -92,7 +102,13 @@ function meadow() {
       a += Math.max(3, d * 1.1);
     }
   }
-  bushes(H * 0.686, H * 0.072, ["#f4ca6e", "#d9b65d", "#b6a557"]);
+  const woods = {
+    spring: ["#fff0ee", "#ffa8b3", "#e2778f"],
+    summer: ["#b4e678", "#7dbf67", "#4d935d"],
+    autumn: ["#ffb734", "#f56a35", "#b23c2c"],
+    winter: ["#f4ca6e", "#d9b65d", "#b6a557"],
+  };
+  bushes(H * 0.686, H * 0.072, woods[foliage]);
   bushes(H * 0.706, H * 0.058, ["#cbcf67", "#a8b751", "#8db060"]);
   for (let x = 0; x < W; x++) {
     let y = H * (0.665 + 0.034 * (1 - Math.cos((x / W) * 6.28 - 3.14)));
@@ -146,4 +162,5 @@ function meadow() {
         pick(["#ff9aa3", "#fff5d5", "#ffd45a"]),
       );
   }
+  plantsAtEdges(c, W, H, rnd);
 }

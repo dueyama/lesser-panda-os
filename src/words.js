@@ -1,6 +1,24 @@
 // Keep all text recognition local. Match the last relevant phrase around the edit.
 const makePhrases = () => [
   [
+    "newyear",
+    /あけおめ|明けまして|あけまして|お?正月|元旦|初日の出|謹賀新年|🎍/,
+    "wave",
+    [L("あけまシャー！ 今年もいっぱいなでてね。", "Happy New Year! More head pats, please!")],
+  ],
+  [
+    "envelope",
+    /お年玉|おとしだま|ポチ袋|🧧/,
+    "snack-envelope",
+    [L("ぼくからだよ。中身は笹だけどね。", "For you! I hope you like bamboo.")],
+  ],
+  [
+    "mochi",
+    /おもち|お餅|鏡餅|お雑煮|おせち/,
+    "wave",
+    [L("ぼくの頭のは、飾りだよ？", "The one on my head is just for show!")],
+  ],
+  [
     "santa",
     /サンタ|クリスマス|聖夜|🎅|🎄/,
     "wave",
@@ -178,6 +196,9 @@ const makePhrases = () => [
 ];
 let phrases = makePhrases();
 const englishWords = {
+  newyear: "new year(?:’s|'s)?|hatsuhinode",
+  envelope: "lucky envelope|otoshidama",
+  mochi: "mochi|ozoni|osechi",
   santa: "santa|christmas|xmas",
   gift: "presents?|gifts?",
   lunch: "bento|lunch(?:box)?|packed lunch",
