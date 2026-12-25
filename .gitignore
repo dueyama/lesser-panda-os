@@ -1,0 +1,33 @@
+# Local builds and development files
+/dist/
+/build/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.cache/
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credentials and hosting metadata
+.env
+.env.*
+*.pem
+*.key
+.openai/
+.wrangler/
+.vercel/
+
+# Source recordings, continuation data and renders
+*.wav
+*.dat
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.zip
+*.tar
+*.tar.gz
